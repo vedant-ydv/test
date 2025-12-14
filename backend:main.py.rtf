@@ -1,0 +1,549 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Bold;\f2\froman\fcharset0 TimesNewRomanPSMT;
+}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\li30\partightenfactor0
+
+\f0\fs32 \cf2 \expnd0\expndtw0\kerning0
+from\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices fastapi\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices import\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices FastAPI
+\f0\b0 ,\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Depends,\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices HTTPException,\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 status
+\f0\b0\fs29\fsmilli14667 \AppleTypeServices \
+
+\fs32 from\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices fastapi.security\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices import\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices OAuth2PasswordBearer
+\f0\b0 ,\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 OAuth2PasswordRequestForm
+\f0\b0\fs29\fsmilli14667 \AppleTypeServices \
+
+\fs32 from\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices sqlalchemy\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices import\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices create_engine
+\f0\b0 ,\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Column,\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Integer,\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices String,\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Float,\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices ForeignKey,\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Boolean from sqlalchemy.orm 
+\f1\b import sessionmaker
+\f0\b0 , Session, 
+\f1\b relationship
+\f0\b0 , 
+\f1\b declarative_base
+\f0\b0\fs29\fsmilli14667 \
+\pard\pardeftab720\li30\sl390\partightenfactor0
+
+\fs32 \cf2 from\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices pydantic\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices import\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 BaseModel
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\ri6276\partightenfactor0
+
+\fs32 \cf2 from\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices passlib.context\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices import\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices CryptContext from jose import JWTError, 
+\f1\b jwt
+\f0\b0 \
+\pard\pardeftab720\li30\sl390\partightenfactor0
+\cf2 from\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices typing\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices import\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices List,\AppleTypeServices\AppleTypeServicesF65539  Optional
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\fs32 \cf2 from\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices datetime\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices import\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices datetime
+\f0\b0 ,\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 timedelta\AppleTypeServices \
+
+\f0\b0 #\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices ---\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices CONFIGURATION\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices --\AppleTypeServices\AppleTypeServicesF65539 -
+\fs29\fsmilli14667 \AppleTypeServices \
+
+\f1\b\fs32 \AppleTypeServices\AppleTypeServicesF65539 DATABASE_URL 
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 = "sqlite:///.
+\fs29\fsmilli14667 \AppleTypeServices \
+
+\fs32 \AppleTypeServices\AppleTypeServicesF65539 /fitplanhub.db"\AppleTypeServices \
+\pard\pardeftab720\li30\ri2805\partightenfactor0
+\AppleTypeServices\AppleTypeServicesF65539 \cf2 SECRET_KEY = "
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 mvp_secret_key_change_this_in_production
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 " \AppleTypeServices ALGORITHM = "HS256"
+\fs29\fsmilli14667 \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b\fs32 \cf2 ACCESS_TOKEN_EXPIRE_MINUTES\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  3000
+\f1\b \AppleTypeServices \
+\pard\pardeftab720\partightenfactor0
+
+\f0\b0 \cf2 \'a0\
+\pard\pardeftab720\li30\partightenfactor0
+\cf2 #\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices ---\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices DATABASE\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices SETUP\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices --\AppleTypeServices\AppleTypeServicesF65539 -
+\fs29\fsmilli14667 \AppleTypeServices \
+
+\f1\b\fs32 \AppleTypeServices\AppleTypeServicesF65539 engine 
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 = create_engine(DATABASE_URL, connect_args=\{"check_same_thread": 
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 False
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 \}) \AppleTypeServices SessionLocal = sessionmaker(autocommit=False, 
+\f1\b autoflush
+\f0\b0 =False, 
+\f1\b bind
+\f0\b0 =
+\f1\b engine
+\f0\b0 )\
+\pard\pardeftab720\li30\sl390\partightenfactor0
+
+\f1\b \cf2 Base\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 declarative_base
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 ()
+\f1\b \AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f0\b0 \cf2 #\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices ---\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices MODELS 
+\f0\b0 --\AppleTypeServices\AppleTypeServicesF65539 -
+\fs29\fsmilli14667 \AppleTypeServices \
+
+\f1\b\fs32 class\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 User(Base):
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f2\fs32 \AppleTypeServices\AppleTypeServicesF65539 \cf2 \ul \ulc2 \'a0 
+\f0 \AppleTypeServices \ulnone tablename
+\f2 \AppleTypeServices\AppleTypeServicesF65539 \ul \'a0 \ulnone \'a0
+\f0 \AppleTypeServices = \AppleTypeServices\AppleTypeServicesF65539 "
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 users
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 "
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\ri4962\partightenfactor0
+
+\fs32 \AppleTypeServices\AppleTypeServicesF65539 \cf2 id = Column(Integer, 
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 primary_key
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 =
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 True
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 , 
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 index
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 =
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 True
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 ) 
+\f1\b \AppleTypeServices email 
+\f0\b0 = Column(String, 
+\f1\b unique
+\f0\b0 =
+\f1\b True
+\f0\b0 , 
+\f1\b index
+\f0\b0 =
+\f1\b True
+\f0\b0 ) hashed_password = Column(String)
+\fs29\fsmilli14667 \
+\pard\pardeftab720\li30\sl389\partightenfactor0
+
+\f1\b\fs32 \cf2 role\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Column(String)\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices #\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices '
+\f1\b trainer
+\f0\b0 '\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices or\AppleTypeServices\AppleTypeServicesF65539  '
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 user
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 '
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\fs32 \cf2 # 
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 Relationships\AppleTypeServices \
+plans\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices relationship("Plan",\AppleTypeServices\AppleTypeServicesF65539  back_populates="trainer")\AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b \cf2 subscriptions\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices relationship("Subscription",\AppleTypeServices\AppleTypeServicesF65539  back_populates="user")
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\fs32 \cf2 #\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Simple\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Follow\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices System\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices (
+\f1\b Many
+\f0\b0 -to-
+\f1\b Many\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices self
+\f0\b0 -
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 referential
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 )
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\ri2805\partightenfactor0
+
+\fs32 \cf2 #\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices For\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices MVP,\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices we\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices use\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices a\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices separate\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices association\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices table\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices or\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices simple\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices string\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices parsing
+\f0\b0 , # but 
+\f1\b here 
+\f0\b0 is a 
+\f1\b specific table approach
+\f0\b0 :
+\fs29\fsmilli14667 \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b\fs32 \AppleTypeServices\AppleTypeServicesF65539 \cf2 following 
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 = relationship("Follow", foreign_keys="[Follow.follower_id]", back_populates="follower")\AppleTypeServices \
+\pard\pardeftab720\li30\qj\partightenfactor0
+\cf2 class\AppleTypeServices\AppleTypeServicesF65539  Follow(Base):\AppleTypeServices \
+\pard\pardeftab720\li30\qj\partightenfactor0
+
+\f2 \AppleTypeServices\AppleTypeServicesF65539 \cf2 \ul \'a0 
+\f0 \AppleTypeServices \ulnone tablename
+\f2 \AppleTypeServices\AppleTypeServicesF65539 \ul \'a0 \ulnone \'a0
+\f0 \AppleTypeServices = \AppleTypeServices\AppleTypeServicesF65539 "
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 follows
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 "
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\ri5334\sl320\qj\partightenfactor0
+
+\fs32 \cf2 id\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Column(Integer,\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices primary_key
+\f0\b0 =
+\f1\b True
+\f0\b0 ,\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices index
+\f0\b0 =
+\f1\b True
+\f0\b0 ) \AppleTypeServices\AppleTypeServicesF65539 follower_id = Column(Integer, ForeignKey("users.id")) \AppleTypeServices trainer_id = Column(Integer, ForeignKey("users.id"))\
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 \cf2 follower 
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 = relationship("User", foreign_keys=[follower_id], back_populates="following")\AppleTypeServices \
+\pard\pardeftab720\partightenfactor0
+\cf2 \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b \cf2 class\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 Plan(Base):
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f2\fs32 \AppleTypeServices\AppleTypeServicesF65539 \cf2 \ul \'a0 
+\f0 \AppleTypeServices \ulnone tablename
+\f2 \AppleTypeServices\AppleTypeServicesF65539 \ul \'a0 \ulnone \'a0
+\f0 \AppleTypeServices = \AppleTypeServices\AppleTypeServicesF65539 "
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 plans
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 "
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\ri4962\partightenfactor0
+
+\fs32 \AppleTypeServices\AppleTypeServicesF65539 \cf2 id = Column(Integer, 
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 primary_key
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 =
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 True
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 , 
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 index
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 =
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 True
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 ) 
+\f1\b \AppleTypeServices title 
+\f0\b0 = Column(String)
+\fs29\fsmilli14667 \
+\pard\pardeftab720\li30\sl390\partightenfactor0
+
+\f1\b\fs32 \cf2 description\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Column(String)\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices #\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices Public\AppleTypeServices\AppleTypeServicesF65539  preview
+\f0\b0\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\ri1834\partightenfactor0
+
+\fs32 \cf2 workout_data\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Column(String)\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices #\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Premium\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices content\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices (
+\f1\b hidden\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices from\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices non
+\f0\b0 -
+\f1\b subs
+\f0\b0 ) 
+\f1\b price 
+\f0\b0 = Column(Float)
+\fs29\fsmilli14667 \
+\pard\pardeftab720\li30\sl390\partightenfactor0
+
+\f1\b\fs32 \cf2 duration_days\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  Column(Integer)
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\fs32 \cf2 trainer_id\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Column(Integer,\AppleTypeServices\AppleTypeServicesF65539  ForeignKey("users.id"))\AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b \cf2 trainer\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices relationship("User",\AppleTypeServices\AppleTypeServicesF65539  back_populates="plans")\AppleTypeServices \
+\pard\pardeftab720\partightenfactor0
+\cf2 \'a0\
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b \cf2 class\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 Subscription(Base):
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f2\fs32 \AppleTypeServices\AppleTypeServicesF65539 \cf2 \ul \'a0 
+\f0 \AppleTypeServices \ulnone tablename
+\f2 \AppleTypeServices\AppleTypeServicesF65539 \ul \'a0 \ulnone \'a0
+\f0 \AppleTypeServices = \AppleTypeServices\AppleTypeServicesF65539 "
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 subscriptions
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 "
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\ri4962\partightenfactor0
+
+\fs32 \AppleTypeServices\AppleTypeServicesF65539 \cf2 id = Column(Integer, 
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 primary_key
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 =
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 True
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 , 
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 index
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 =
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 True
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 ) \AppleTypeServices user_id = Column(Integer, ForeignKey("users.id")) plan_id = Column(Integer, ForeignKey("plans.id"))\
+\pard\pardeftab720\li30\sl640\partightenfactor0
+
+\f1\b \cf2 user\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices relationship("
+\f1\b User
+\f0\b0 ",\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices back_populates="subscriptions") \AppleTypeServices\AppleTypeServicesF65539 Base.metadata.create_all(bind=
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 engine
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 )\AppleTypeServices \
+\pard\pardeftab720\li30\sl389\partightenfactor0
+\cf2 #\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices ---\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices SECURITY\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices &\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices AUTH\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices --\AppleTypeServices\AppleTypeServicesF65539 -\AppleTypeServices \
+\pard\pardeftab720\li30\ri3089\partightenfactor0
+
+\f1\b \cf2 pwd_context\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices CryptContext(schemes=["bcrypt"],\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices deprecated="auto") oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")\
+\pard\pardeftab720\li30\partightenfactor0
+\cf2 def\AppleTypeServices\AppleTypeServicesF65539  get_db():\AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b \cf2 db 
+\f0\b0 = \AppleTypeServices\AppleTypeServicesF65539 SessionLocal()\AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 \cf2 try
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 :
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b\fs32 \cf2 yield\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 db
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b\fs32 \AppleTypeServices\AppleTypeServicesF65539 \cf2 finally
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 :
+\f1\b \AppleTypeServices \
+
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 db.close()\AppleTypeServices \
+\AppleTypeServices\AppleTypeServicesF65539 def create_access_token(data: 
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 dict
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 ):\AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b \cf2 to_encode\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  data.copy()
+\fs29\fsmilli14667 \AppleTypeServices \
+
+\f1\b\fs32 expire\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices datetime.utcnow()\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices +\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES) \AppleTypeServices\AppleTypeServicesF65539 to_encode.\AppleTypeServices \
+\pard\pardeftab720\li30\sl390\partightenfactor0
+\AppleTypeServices\AppleTypeServicesF65539 \cf2 update(\{"exp": 
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 expire
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 \})
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b\fs32 \AppleTypeServices\AppleTypeServicesF65539 \cf2 return 
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)\AppleTypeServices \
+async\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices def\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices get_current_user(token:\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices str\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Depends(oauth2_scheme),\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices db:\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Session\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices = \AppleTypeServices\AppleTypeServicesF65539 Depends(get_db)):\AppleTypeServices \
+
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 try
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 :
+\fs29\fsmilli14667 \AppleTypeServices \
+
+\f1\b\fs32 \AppleTypeServices\AppleTypeServicesF65539 payload 
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])\AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b \cf2 email
+\f0\b0 :\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices str\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  payload.get("sub")
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\fs32 \cf2 if\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices email\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices is\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices None
+\f0\b0 :\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices raise\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 HTTPException(status_code=401)
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\partightenfactor0
+
+\fs32 \cf2 \
+\pard\pardeftab720\li30\partightenfactor0
+\cf2 except\AppleTypeServices\AppleTypeServicesF65539  JWTError:\AppleTypeServices \
+\pard\pardeftab720\li30\ri7197\partightenfactor0
+
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 \cf2 raise 
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 HTTPException(status_code=401) 
+\f1\b \AppleTypeServices user 
+\f0\b0 = db.query(
+\f1\b User
+\f0\b0 ). filter(User.
+\f1\b email 
+\f0\b0 == 
+\f1\b email
+\f0\b0 ).
+\f1\b first
+\f0\b0 ()
+\fs29\fsmilli14667 \
+\pard\pardeftab720\li30\sl389\partightenfactor0
+
+\fs32 \cf2 if\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices user\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices is\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices None
+\f0\b0 :\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices raise\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 HTTPException(status_code=401)
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b\fs32 \cf2 return\AppleTypeServices\AppleTypeServicesF65539  user\AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f0\b0 \cf2 #\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices ---\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices PYDANTIC\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices SCHEMAS\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices --\AppleTypeServices\AppleTypeServicesF65539 -\AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b \cf2 class\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 UserCreate(BaseModel):
+\fs29\fsmilli14667 \AppleTypeServices \
+
+\f1\b\fs32 email
+\f0\b0 : 
+\f1\b str password
+\f0\b0 :\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices str\
+\pard\pardeftab720\li30\sl390\partightenfactor0
+\cf2 role
+\f0\b0 :\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices str\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices #\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices '
+\f1\b trainer
+\f0\b0 '\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices or\AppleTypeServices\AppleTypeServicesF65539  '
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 user
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 '
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\fs32 \cf2 class\AppleTypeServices\AppleTypeServicesF65539  PlanCreate(BaseModel):\AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b \cf2 title
+\f0\b0 : 
+\f1\b str description
+\f0\b0 : 
+\f1\b str 
+\f0\b0 workout_data: 
+\f1\b str price
+\f0\b0 : 
+\f1\b float \AppleTypeServices\AppleTypeServicesF65539 duration_days
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 : 
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 int
+\f0\b0\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\partightenfactor0
+
+\f1\b\fs32 \cf2 \'a0
+\f0\b0 \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b \cf2 class\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 PlanResponse(BaseModel):\AppleTypeServices \
+id: 
+\f1\b int title
+\f0\b0 :\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices str
+\f0\b0\fs29\fsmilli14667 \
+
+\f1\b\fs32 description
+\f0\b0 : 
+\f1\b str price
+\f0\b0 : 
+\f1\b float \AppleTypeServices\AppleTypeServicesF65539 duration_days
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 : 
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 int 
+\f0\b0 \AppleTypeServices trainer_id: 
+\f1\b int
+\f0\b0\fs29\fsmilli14667 \
+\pard\pardeftab720\li30\ri4837\partightenfactor0
+
+\f1\b\fs32 \cf2 is_subscribed
+\f0\b0 : 
+\f1\b bool 
+\f0\b0 = 
+\f1\b False 
+\f0\b0 # 
+\f1\b Helper 
+\f0\b0 for UI workout_data:\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Optional[str]\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices None\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices #\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices Only\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices if\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices subscribed
+\f0\b0\fs29\fsmilli14667 \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b\fs32 \cf2 class\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 Config:
+\fs29\fsmilli14667 \AppleTypeServices \
+
+\f1\b\fs32 from_attributes\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 True\AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f0\b0 \cf2 #\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices ---\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices API\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices ENDPOINTS\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices --\AppleTypeServices\AppleTypeServicesF65539 -
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\partightenfactor0
+
+\f1\b\fs32 \cf2 app\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices = 
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 FastAPI
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 ()
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\partightenfactor0
+
+\fs32 \cf2 \'a0\
+\pard\pardeftab720\li30\ri8761\partightenfactor0
+\AppleTypeServices\AppleTypeServicesF65539 \cf2 @app. post("/auth/
+\f1\b \AppleTypeServices\AppleTypeServicesF65539 signup
+\f0\b0 \AppleTypeServices\AppleTypeServicesF65539 ")
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\sl390\partightenfactor0
+
+\f1\b\fs32 \cf2 def\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices signup(user:\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices UserCreate,\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices db:\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices Session\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  Depends(get_db)):\AppleTypeServices \
+\pard\pardeftab720\li30\ri6276\partightenfactor0
+
+\f1\b \cf2 hashed_pw\AppleTypeServices\AppleTypeServicesF65539  
+\f0\b0 \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  
+\f1\b \AppleTypeServices pwd_context
+\f0\b0 . \AppleTypeServices\AppleTypeServicesF65539 hash(user.password)
+\fs29\fsmilli14667 \AppleTypeServices \
+\pard\pardeftab720\li30\sl390\partightenfactor0
+
+\fs32 \cf2 db_user\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices =\AppleTypeServices\AppleTypeServicesF65539  \AppleTypeServices User(email=user.email,\AppleTypeServices\AppleTypeServicesF65539  hashed_password\AppleTypeServices \
+}
